@@ -822,10 +822,10 @@ export const mockData = {
       id: "i36qaClhcZo",
       storeId: "1",
       status: "active",
-      firstName: "Chris John",
-      lastName: "Angon",
-      email: "angon.chrisjohn014@gmail.com",
-      phone: "63-966-987-1365",
+      firstName: "Sam",
+      lastName: "Rivera",
+      email: "sam.rivera@example.com",
+      phone: "63-900-000-0000",
       position: "Cashier",
       createdAt: "2026-04-20T13:56:41.506Z"
     },
@@ -859,7 +859,7 @@ export const mockData = {
       storeId: "1",
       staffId: null,
       type: "Staff Added",
-      description: "Chris John Angon added to staff",
+      description: "Sam Rivera added to staff",
       timestamp: "2026-04-20T13:56:41.524Z"
     },
     {
