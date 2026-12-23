@@ -1,45 +1,47 @@
-# vue-kiosk-admin
+# Dream Gate Staff
 
-This template should help get you started developing with Vue 3 in Vite.
+The staff console for [Dream Gate](https://dreamgate-test.vercel.app), a **fictional** waterpark resort. Guests book on the public site; staff see the booking here, check the guest in, and keep ride status up to date. Both sites share one database, so a check-in shows on the guest's booking page and a closed ride shows on the public Waterpark page.
 
-## Recommended IDE Setup
+> Dream Gate, its guests and its prices are sample data. No payments are taken.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Try it
 
-## Recommended Browser Setup
+1. Book a day pass for today on [Dream Gate](https://dreamgate-test.vercel.app/booking?type=day-pass) and finish the demo checkout.
+2. Open the console and sign in with one of the demo accounts on the sign-in page.
+3. Check the booking in, and watch the guest's booking page update.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+| Role | Can |
+| --- | --- |
+| Manager | Check guests in, change ride status |
+| Gate host | Check guests in |
 
-## Customize configuration
+## How it works
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- **No backend here.** `/api/staff` is proxied to Dream Gate, by `vercel.json` when deployed and by Vite in development. That keeps the sign-in cookie first-party, so it can be `HttpOnly` and out of reach of page scripts.
+- **The server decides.** Passwords, roles and check-in rules are enforced by Dream Gate's API. This app only decides which screen to show.
+- **No contact details.** The API returns guests' initials, never names, emails or phone numbers.
+- **Live.** Lists refresh every 15 to 30 seconds while the page is visible, and a check-in can be undone.
 
-## Project Setup
+Built with Vue 3, Vue Router, Tailwind CSS 4 and Vite.
+
+## Run it
+
+Needs Node 22.12 or newer.
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
+npm run dev     # uses the deployed Dream Gate API
+npm test        # arrivals, search and date rules
+npm run lint
 npm run build
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+To use a local copy of Dream Gate instead, start it and run `DREAM_GATE_URL=http://localhost:5173 npm run dev -- --port 5174`.
 
-```sh
-npm run lint
 ```
-# vue-kiosk
+src/
+├── lib/          # API client, arrivals rules, formatting (no Vue)
+├── composables/  # session, live refresh, toasts
+├── components/   # shell, booking row, ride card
+└── views/        # sign in, arrivals, rides, activity
+```

@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('./fonts/Satoshi-Regular.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('./fonts/Satoshi-Medium.woff') format('woff');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('./fonts/Satoshi-Bold.woff') format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Dream Gate's palette, named by job so both themes share one set of classes. */
+:root {
+  --page: #fbf8f2;
+  --panel: #ffffff;
+  --sunken: #f4ecdd;
+  --line: #ebdfc8;
+  --line-strong: #c9b08a;
+  --text: #12262e;
+  --soft: #4a5d64;
+  --action: #0b3b4f;
+  --action-hover: #072f3d;
+  --on-action: #ffffff;
+  --accent: #0a7f86;
+  --good: #24533d;
+  --good-wash: #e2eee6;
+  --wait: #6b4e16;
+  --wait-wash: #f4ecdd;
+  --stop: #a83a24;
+  --stop-wash: #fde6df;
+}
+.dark {
+  color-scheme: dark;
+  --page: #04202b;
+  --panel: #072f3d;
+  --sunken: #0b3b4f;
+  --line: #114e66;
+  --line-strong: #2b6d84;
+  --text: #ecf7f5;
+  --soft: #a9c4ca;
+  --action: #7fd6d2;
+  --action-hover: #a5e4e1;
+  --on-action: #04202b;
+  --accent: #7fd6d2;
+  --good: #a8dcbf;
+  --good-wash: #16463a;
+  --wait: #ebd3a0;
+  --wait-wash: #3d3f33;
+  --stop: #ffb7a5;
+  --stop-wash: #553029;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-soft: var(--soft);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-accent: var(--accent);
+  --color-good: var(--good);
+  --color-good-wash: var(--good-wash);
+  --color-wait: var(--wait);
+  --color-wait-wash: var(--wait-wash);
+  --color-stop: var(--stop);
+  --color-stop-wash: var(--stop-wash);
+}
+@theme {
+  --color-ocean-900: #072f3d;
+  --color-ocean-950: #04202b;
+  --color-aqua-300: #7fd6d2;
+  --color-coral-500: #ec6a4c;
+  --font-sans: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-text antialiased;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@layer components {
+  .title {
+    @apply font-display text-3xl leading-tight font-medium tracking-tight sm:text-4xl;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-main {
+    @apply bg-action text-on-action hover:bg-action-hover;
+  }
+  .btn-quiet {
+    @apply border border-line-strong hover:bg-sunken;
+  }
+  .field {
+    @apply min-h-12 w-full rounded-xl border border-line-strong bg-panel px-4 text-base placeholder:text-soft;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
